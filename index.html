@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심지의 철학 · 아들러 키워드 맵</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#faf9f6;--white:#fff;
+  --t1:#1a1814;--t2:#6b6560;--t3:#b0a898;
+  --sage:#7a9e8e;--sage-light:#e8f0ec;--sage-dark:#4a6e5e;
+  --warm:#c4916a;--warm-light:#f5ece4;
+  --b1:rgba(0,0,0,0.09);
+}
+html,body{min-height:100%;}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);color:var(--t1);
+}
+
+/* ── 헤더 ── */
+.header{
+  text-align:center;padding:3.5rem 1.5rem 2rem;
+}
+.h-badge{
+  font-size:11px;color:var(--t2);
+  border:0.5px solid var(--b1);border-radius:20px;
+  padding:5px 16px;display:inline-block;
+  margin-bottom:1.4rem;letter-spacing:.1em;font-weight:300;
+}
+.h-title{
+  font-family:'Noto Serif KR',serif;
+  font-size:27px;font-weight:400;
+  color:var(--t1);line-height:1.5;margin-bottom:.6rem;
+}
+.h-sub{
+  font-size:13px;color:var(--t2);
+  line-height:1.8;font-weight:300;
+  max-width:420px;margin:0 auto;
+}
+
+/* ── 맵 영역 ── */
+.map-wrap{
+  max-width:700px;margin:0 auto;
+  padding:1rem 1.5rem 2rem;
+  position:relative;
+}
+
+/* 중앙 허브 */
+.hub{
+  text-align:center;margin-bottom:2.4rem;
+}
+.hub-circle{
+  width:96px;height:96px;border-radius:50%;
+  background:var(--sage);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  margin:0 auto 1rem;
+  box-shadow:0 0 0 8px rgba(122,158,142,0.15),0 0 0 16px rgba(122,158,142,0.07);
+}
+.hub-name{
+  font-family:'Noto Serif KR',serif;
+  font-size:15px;font-weight:400;
+  color:#fff;letter-spacing:.06em;
+}
+.hub-sub{font-size:10px;color:rgba(255,255,255,0.7);margin-top:3px;font-weight:300;}
+.hub-desc{
+  font-size:12px;color:var(--t3);font-weight:300;
+  line-height:1.6;max-width:320px;margin:0 auto;
+}
+
+/* 키워드 그리드 */
+.kgrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:2rem;
+}
+@media(max-width:480px){
+  .kgrid{grid-template-columns:repeat(2,1fr);}
+}
+
+.kcard{
+  background:var(--white);
+  border:0.5px solid var(--b1);
+  border-radius:16px;
+  padding:0;cursor:pointer;
+  font-family:inherit;
+  text-align:left;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  overflow:hidden;
+  position:relative;
+}
+.kcard:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.1);
+  border-color:rgba(0,0,0,0.15);
+}
+.kcard.open{
+  border-color:var(--sage);
+  box-shadow:0 8px 28px rgba(122,158,142,0.2);
+}
+
+.kcard-top{
+  padding:18px 18px 14px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.kcard-num{
+  font-size:10px;color:var(--t3);
+  font-weight:500;letter-spacing:.1em;
+}
+.kcard-word{
+  font-family:'Noto Serif KR',serif;
+  font-size:18px;font-weight:400;
+  color:var(--t1);line-height:1.2;
+}
+.kcard-en{
+  font-size:10px;color:var(--t3);
+  font-weight:300;letter-spacing:.08em;
+}
+.kcard-tag{
+  display:inline-block;
+  font-size:10px;padding:3px 9px;
+  border-radius:10px;margin-top:2px;
+  font-weight:400;width:fit-content;
+}
+
+/* 색상 테마별 */
+.theme-a .kcard-tag{background:#e8f0ec;color:#4a6e5e;}
+.theme-a.open{border-color:#7a9e8e;}
+.theme-a .kcard-bar{background:var(--sage);}
+
+.theme-b .kcard-tag{background:#f5ece4;color:#8a5a3a;}
+.theme-b.open{border-color:#c4916a;}
+.theme-b .kcard-bar{background:var(--warm);}
+
+.theme-c .kcard-tag{background:#eef0f8;color:#4a5080;}
+.theme-c.open{border-color:#8888bb;}
+.theme-c .kcard-bar{background:#8888bb;}
+
+.theme-d .kcard-tag{background:#f0ebe8;color:#7a4a3a;}
+.theme-d.open{border-color:#c08870;}
+.theme-d .kcard-bar{background:#c08870;}
+
+.theme-e .kcard-tag{background:#e8f2ee;color:#3a6a58;}
+.theme-e.open{border-color:#5a9a80;}
+.theme-e .kcard-bar{background:#5a9a80;}
+
+.theme-f .kcard-tag{background:#f2eef8;color:#5a4a78;}
+.theme-f.open{border-color:#9a88c8;}
+.theme-f .kcard-bar{background:#9a88c8;}
+
+/* 열림 패널 */
+.kcard-bar{height:2px;width:100%;}
+.kcard-panel{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(0.4,0,0.2,1),opacity .3s;
+  opacity:0;
+}
+.kcard.open .kcard-panel{
+  max-height:300px;opacity:1;
+}
+.kcard-body{
+  padding:14px 18px 18px;
+  border-top:0.5px solid rgba(0,0,0,0.06);
+}
+.kcard-body p{
+  font-size:13px;color:var(--t2);
+  line-height:1.85;font-weight:300;
+}
+.kcard-body p + p{margin-top:.7rem;}
+.kcard-keyword{
+  font-weight:500;color:var(--t1);
+}
+.kcard-close{
+  display:block;
+  font-size:11px;color:var(--t3);
+  text-align:right;margin-top:10px;
+  font-weight:300;cursor:pointer;
+  letter-spacing:.04em;
+}
+
+/* 연결선 장식 */
+.connector{
+  display:flex;align-items:center;
+  gap:8px;margin:0 auto 2rem;
+  max-width:400px;
+}
+.conn-line{flex:1;height:.5px;background:var(--b1);}
+.conn-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--sage);opacity:.5;flex-shrink:0;
+}
+
+/* 하단 격언 */
+.footer-quote{
+  max-width:500px;margin:0 auto;
+  padding:2rem 1.5rem 3rem;
+  text-align:center;
+}
+.fq-line{
+  width:32px;height:.5px;background:var(--sage);
+  margin:0 auto 1.4rem;opacity:.5;
+}
+.fq-text{
+  font-family:'Noto Serif KR',serif;
+  font-size:15px;font-weight:300;
+  color:var(--t2);line-height:2;
+  margin-bottom:.8rem;
+}
+.fq-src{font-size:11px;color:var(--t3);font-weight:300;letter-spacing:.06em;}
+
+/* 클릭 힌트 */
+.hint-row{
+  text-align:center;margin-bottom:1.8rem;
+}
+.hint{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--t3);font-weight:300;
+}
+.hint-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--sage);opacity:.6;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:.8;transform:scale(1.2)}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="h-badge">심지의 철학 · 아들러 개인심리학</div>
+  <div class="h-title">심지는 이런 철학으로<br>상담합니다</div>
+  <div class="h-sub">딱딱한 소개 대신, 심지 선생님이 직접 전하는 말로<br>아들러 심리학의 핵심을 탐색해보세요.</div>
+</div>
+
+<div class="map-wrap">
+
+  <div class="hub">
+    <div class="hub-circle">
+      <span class="hub-name">아들러</span>
+      <span class="hub-sub">Individual Psychology</span>
+    </div>
+    <div class="hub-desc">인간은 목적을 향해 나아가는 존재이며,<br>관계 안에서 비로소 온전해집니다.</div>
+  </div>
+
+  <div class="connector">
+    <div class="conn-line"></div>
+    <div class="conn-dot"></div>
+    <div class="conn-line"></div>
+  </div>
+
+  <div class="hint-row">
+    <span class="hint"><span class="hint-dot"></span>키워드를 클릭하면 심지 선생님의 이야기가 펼쳐져요</span>
+  </div>
+
+  <div class="kgrid">
+
+    <div class="kcard theme-a" onclick="toggle(this)">
+      <div class="kcard-top">
+        <span class="kcard-num">01</span>
+        <span class="kcard-word">격려</span>
+        <span class="kcard-en">Encouragement</span>
+        <span class="kcard-tag">상담의 언어</span>
+      </div>
+      <div class="kcard-bar"></div>
+      <div class="kcard-panel">
+        <div class="kcard-body">
+          <p>아들러는 <span class="kcard-keyword">모든 변화는 격려에서 시작된다</span>고 했어요. 저도 그렇게 믿어요.</p>
+          <p>잘못을 찾아내는 것보다, 지금 이 상태에서도 충분히 나아갈 수 있다는 믿음을 함께 키워가는 것. 그것이 심지 상담의 출발점이에요.</p>
+          <span class="kcard-close" onclick="close(event,this)">닫기 ↑</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kcard theme-b" onclick="toggle(this)">
+      <div class="kcard-top">
+        <span class="kcard-num">02</span>
+        <span class="kcard-word">열등감</span>
+        <span class="kcard-en">Inferiority Feeling</span>
+        <span class="kcard-tag">성장의 동력</span>
+      </div>
+      <div class="kcard-bar"></div>
+      <div class="kcard-panel">
+        <div class="kcard-body">
+          <p>열등감은 약점이 아니에요. <span class="kcard-keyword">더 나아지고 싶다는 생명력</span>이에요.</p>
+          <p>"나는 부족해"라는 느낌이 들 때, 사실 그 안에는 간절히 원하는 무언가가 담겨 있어요. 그것을 함께 찾아가는 것이 상담의 시작이에요.</p>
+          <span class="kcard-close" onclick="close(event,this)">닫기 ↑</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kcard theme-c" onclick="toggle(this)">
+      <div class="kcard-top">
+        <span class="kcard-num">03</span>
+        <span class="kcard-word">생활양식</span>
+        <span class="kcard-en">Style of Life</span>
+        <span class="kcard-tag">나를 이해하는 열쇠</span>
+      </div>
+      <div class="kcard-bar"></div>
+      <div class="kcard-panel">
+        <div class="kcard-body">
+          <p>어린 시절, 우리는 각자만의 삶의 방식을 만들어요. <span class="kcard-keyword">생활양식은 내가 세상을 바라보는 고유한 렌즈</span>예요.</p>
+          <p>왜 반복적으로 같은 패턴에 걸리는지, 왜 특정 상황이 유독 힘든지 — 생활양식을 이해하면 비로소 보이기 시작해요.</p>
+          <span class="kcard-close" onclick="close(event,this)">닫기 ↑</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kcard theme-d" onclick="toggle(this)">
+      <div class="kcard-top">
+        <span class="kcard-num">04</span>
+        <span class="kcard-word">사회적 관심</span>
+        <span class="kcard-en">Social Interest</span>
+        <span class="kcard-tag">연결의 감각</span>
+      </div>
+      <div class="kcard-bar"></div>
+      <div class="kcard-panel">
+        <div class="kcard-body">
+          <p>아들러는 <span class="kcard-keyword">인간은 본질적으로 관계 안에 존재한다</span>고 했어요. 혼자서는 온전해질 수 없어요.</p>
+          <p>나를 이해하고, 타인과 연결되고, 공동체 안에서 역할을 찾아가는 것 — 그 여정이 심리적 건강의 핵심이에요.</p>
+          <span class="kcard-close" onclick="close(event,this)">닫기 ↑</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kcard theme-e" onclick="toggle(this)">
+      <div class="kcard-top">
+        <span class="kcard-num">05</span>
+        <span class="kcard-word">공동체 감각</span>
+        <span class="kcard-en">Gemeinschaftsgefühl</span>
+        <span class="kcard-tag">소속의 기쁨</span>
+      </div>
+      <div class="kcard-bar"></div>
+      <div class="kcard-panel">
+        <div class="kcard-body">
+          <p>공동체 감각은 "내가 여기 있어도 괜찮다"는 <span class="kcard-keyword">소속감과 기여감</span>이에요.</p>
+          <p>관계가 힘들고, 어딘가에 속하지 못하는 것 같은 느낌 — 그것은 이 공동체 감각이 아직 연결되지 않았다는 신호예요. 함께 회복할 수 있어요.</p>
+          <span class="kcard-close" onclick="close(event,this)">닫기 ↑</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kcard theme-f" onclick="toggle(this)">
+      <div class="kcard-top">
+        <span class="kcard-num">06</span>
+        <span class="kcard-word">불완전할 용기</span>
+        <span class="kcard-en">Courage to be Imperfect</span>
+        <span class="kcard-tag">해방의 철학</span>
+      </div>
+      <div class="kcard-bar"></div>
+      <div class="kcard-panel">
+        <div class="kcard-body">
+          <p>완벽해야 한다는 믿음이 우리를 얼마나 지치게 하는지 알아요. <span class="kcard-keyword">불완전한 채로도 충분하다</span>는 것, 그것이 아들러가 전하는 해방이에요.</p>
+          <p>심지 상담은 완벽한 나를 만드는 곳이 아니에요. 지금 이 모습으로도 용감하게 살아갈 수 있도록, 함께 연습하는 곳이에요.</p>
+          <span class="kcard-close" onclick="close(event,this)">닫기 ↑</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="footer-quote">
+  <div class="fq-line"></div>
+  <div class="fq-text">"개인은 자신의 삶의 창조자다.<br>그리고 그 창조는<br>관계 안에서 꽃핀다."</div>
+  <div class="fq-src">— Alfred Adler</div>
+</div>
+
+<script>
+function toggle(card) {
+  var isOpen = card.classList.contains('open');
+  document.querySelectorAll('.kcard.open').forEach(function(c){
+    c.classList.remove('open');
+  });
+  if (!isOpen) {
+    card.classList.add('open');
+    setTimeout(function(){
+      var rect = card.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 60) {
+        card.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }
+    }, 100);
+  }
+}
+function close(e, el) {
+  e.stopPropagation();
+  el.closest('.kcard').classList.remove('open');
+}
+</script>
+</body>
+</html>
